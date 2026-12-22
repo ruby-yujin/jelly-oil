@@ -30,7 +30,8 @@ async function details(s){
  function notifyCopy(message){
    clearTimeout(hideTimer)
    toast.textContent=message
-   hideTimer=setTimeout(()=>toast.textContent='',1800)
+   toast.classList.add('visible')
+   hideTimer=setTimeout(()=>toast.classList.remove('visible'),1800)
  }
  if(!s.address){
    try{
