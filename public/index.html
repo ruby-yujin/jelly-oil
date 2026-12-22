@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JellyOil | 고급휘발유 찾기</title><link rel="icon" href="/bean.svg"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/style.css">
+<header><a href="/"><img src="/bean.svg" width="41">JellyOil</a><button id="area"><i data-lucide="map-pin"></i><span id="place">위치 확인 중…</span><i data-lucide="chevron-down"></i></button><button id="favorites"><i data-lucide="heart"></i>즐겨찾기</button></header>
+<main><aside><section>
+<div class="titleRow"><h1>고급휘발유 <span id="count"></span></h1><span id="status"></span><button aria-label="새로고침" id="refresh"><i data-lucide="refresh-cw"></i></button></div>
+<div class="search"><i data-lucide="search"></i><input type="search" placeholder="주유소 이름 검색" aria-label="주유소 이름 검색" id="query"></div>
+<nav><label><i data-lucide="radius"></i><span id="range">3km</span><select aria-label="검색 반경" id="radius"><option value="1000">1km</option><option selected value="3000">3km</option><option value="5000">5km</option></select><i data-lucide="chevron-down"></i></label><label><span id="brandText">전체 브랜드</span><select aria-label="브랜드" id="brand"><option value="">전체 브랜드</option></select><i data-lucide="chevron-down"></i></label><label><i data-lucide="arrow-down-up"></i><span id="order">가격순</span><select aria-label="정렬" id="sort"><option>가격순</option><option>거리순</option></select></label></nav>
+</section><div id="list"></div><footer>한국석유공사 오피넷 </footer></aside>
+<article><div id="map"></div><button id="redo"><i data-lucide="rotate-cw"></i>이 지역 재검색</button><div class="controls"><button id="gps" aria-label="내 위치"><i data-lucide="locate-fixed"></i></button><button id="plus" aria-label="확대"><i data-lucide="plus"></i></button><button id="minus" aria-label="축소"><i data-lucide="minus"></i></button></div></article></main>
+<dialog><button id="close" aria-label="닫기">×</button><div id="content"></div></dialog>
+<script src="/leaflet.js"></script><script src="/icons.js"></script><script src="/app.js"></script></html>

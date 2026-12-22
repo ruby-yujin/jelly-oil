@@ -1,0 +1,12 @@
+const {execFileSync}=require('node:child_process')
+const ip=process.argv[2]
+if(require('node:net').isIPv4(ip)===false)throw Error('IPv4 required')
+process.umask(0o077)
+process.chdir('.tls')
+const key=require('node:crypto').generateKeyPairSync('ec',{namedCurve:'prime256v1'}).privateKey.export({type:'pkcs8',format:'pem'})
+const run=(args,input)=>execFileSync('openssl',args.split(' '),{input})
+run('req -new -x509 -sha256 -key /dev/stdin -days 365 -subj /CN=JellyOil-Local-CA -addext basicConstraints=critical,CA:TRUE,pathlen:0 -addext keyUsage=critical,keyCertSign,cRLSign -out ca.pem',key)
+run('req -new -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -keyout server.key -subj /CN='+ip+' -out server.csr')
+require('fs').writeFileSync('extensions','basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=IP:'+ip+'\n')
+run('x509 -req -in server.csr -CA ca.pem -CAkey /dev/stdin -sha256 -days 180 -extfile extensions -out server.pem',key)
+run('x509 -in ca.pem -outform der -out JellyOil.cer')

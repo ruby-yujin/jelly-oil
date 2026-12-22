@@ -1,0 +1,37 @@
+const {chromium}=require('playwright-core')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome'})
+try{
+const p=await b.newPage({permissions:['geolocation'],geolocation:{latitude:37.51,longitude:127.03}})
+const firstSearch=p.waitForRequest(r=>r.url().includes('/api/stations?'))
+p.on('pageerror',e=>console.log(e.message))
+p.setDefaultTimeout(14000)
+await p.goto('http://127.0.0.1:4317',{waitUntil:'domcontentloaded'})
+const params=new URL((await firstSearch).url()).searchParams
+require('node:assert/strict').deepEqual([params.get('lat'),params.get('lng')],['37.51','127.03'])
+await p.waitForSelector('.row')
+await p.waitForSelector('.leaflet-tile-loaded')
+console.log(await p.locator('.row').count())
+await p.waitForTimeout(2000);await p.screenshot({path:'/tmp/oil.png'})
+await p.click('#area')
+await p.click('[data-index="1"]')
+await p.waitForSelector('.row')
+console.log(await p.locator('.row').count())
+await p.setViewportSize({width:390,height:844})
+await p.click('.heart')
+await p.click('#favorites')
+console.log(await p.locator('.row').count())
+await p.click('.info')
+await p.waitForSelector('#tmapRoute')
+const assert=require('node:assert/strict')
+const station=await p.evaluate(()=>rows.find(s=>saved.has(s.id)))
+const links=await p.locator('dialog a').evaluateAll(els=>els.map(a=>a.href))
+assert.equal(links.length,2)
+for(const [i,fields] of [['nmap://route/car','dname','dlat','dlng'],['tmap://route','goalname','goaly','goalx']].entries()){
+ const url=new URL(links[i])
+ assert.equal(url.protocol+'//'+url.host+url.pathname,fields[0])
+ assert.deepEqual(fields.slice(1).map(k=>url.searchParams.get(k)),[station.name,...station.pos.map(String)])
+}
+console.log('Both destination links verified')
+}finally{await b.close()}
+})()

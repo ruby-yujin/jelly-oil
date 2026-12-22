@@ -1,0 +1,20 @@
+{
+  "name": "car-oil",
+  "version": "1.0.0",
+  "main": "server.cjs",
+  "scripts": {
+    "test": "node probe.cjs",
+    "start": "node server.cjs",
+    "https": "JELLY_HTTPS=1 HOST=192.168.50.103 PORT=4318 node server.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide": "^1.94.0",
+    "playwright-core": "^1.66.1",
+    "proj4": "^2.23.0"
+  }
+}
