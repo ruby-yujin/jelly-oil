@@ -9,8 +9,8 @@ article{flex:1;position:relative}#map{height:100%;z-index:0}.leaflet-tile-pane{f
 .routes a:hover{filter:brightness(.92)}
 dialog:has(.address){width:min(452px,92vw)}
 .address{max-width:400px;line-height:1.7;overflow-wrap:anywhere;word-break:keep-all}
-#stationAddress::after{content:"\2060"}
-#copyAddress{display:inline-flex;vertical-align:middle;width:32px;height:32px;justify-content:center;padding:0;color:#586477;border-radius:8px}
+.addressEnd{white-space:nowrap}
+dialog button#copyAddress{display:inline-flex;vertical-align:middle;width:20px;height:20px;justify-content:center;padding:0;color:#586477;border-radius:8px}
 #copyAddress svg{width:17px;height:17px}
 #copyAddress:hover{background:#eef2f7}
 #copyAddress:disabled{display:none}

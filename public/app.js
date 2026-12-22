@@ -43,7 +43,13 @@ async function details(s){
    copy.remove()
    return
  }
- address.textContent=s.address
+ s.address=s.address.trim()
+ const suffix=s.address.match(/\S{1,10}$/u)?.[0] || ''
+ address.textContent=s.address.slice(0,s.address.length-suffix.length)
+ const end=document.createElement('span')
+ end.className='addressEnd'
+ end.append(suffix,copy)
+ address.append(end)
  copy.disabled=false
  copy.onclick=async()=>{
    try{
