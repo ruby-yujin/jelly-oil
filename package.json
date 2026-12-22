@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node probe.cjs",
     "start": "node server.cjs",
-    "https": "JELLY_HTTPS=1 HOST=192.168.50.103 PORT=4318 node server.cjs"
+    "https": "JELLY_HTTPS=1 HOST=192.168.50.103 PORT=4318 node server.cjs",
+    "build": "node build.cjs"
   },
   "keywords": [],
   "author": "",

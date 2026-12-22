@@ -1,3 +1,11 @@
 .env
 node_modules/
 .tls/
+
+.vercel/
+.DS_Store
+/public/leaflet.js
+/public/leaflet.css
+/public/icons.js
+/public/images/
+.env.*
