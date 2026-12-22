@@ -39,3 +39,16 @@ dialog button#copyAddress{display:inline-flex;vertical-align:middle;width:20px;h
 #refresh svg{width:16px;height:16px}
 @media(max-width:760px){.titleRow{margin-bottom:10px}}
 @media(max-width:359px){.titleRow h1,#count{font-size:17px}#status{font-size:11px}#refresh{padding:4px}}
+
+#list[aria-busy="true"]{overflow:hidden}
+.skeletons{pointer-events:none;animation:stationPulse 1.4s ease-in-out infinite alternate}
+.skeleton i{display:block;background:#e8ebf0;border-radius:6px}
+.skeleton>i:first-child{width:44px;height:44px;border-radius:50%}
+.skeleton .info i:first-child{width:86%;height:17px}
+.skeleton:nth-child(3n+2) .info i:first-child{width:65%}
+.skeleton:nth-child(3n) .info i:first-child{width:75%}
+.skeleton .info i:last-child{margin-top:9px;width:55%;height:12px}
+.skeleton>i:nth-child(3){width:65px;height:21px}
+.skeleton>i:last-child{width:19px;height:19px;margin:4px}
+@keyframes stationPulse{to{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.skeletons{animation:none}}

@@ -62,7 +62,16 @@ async function details(s){
    }
  }
 }
+function showSkeleton(){
+ const list=$('list')
+ if(list.getAttribute('aria-busy')==='true')return
+ list.setAttribute('aria-busy','true')
+ list.innerHTML='<div class="skeletons" aria-hidden="true">'+
+   '<div class="row skeleton"><i></i><div class="info"><i></i><i></i></div><i></i><i></i></div>'.repeat(12)+'</div>'
+ list.scrollTop=0
+}
 function draw(){
+ if($('list').getAttribute('aria-busy')==='true')return
  const items=rows.filter(s=>(!only||saved.has(s.id))&&(!$('brand').value||s.brand===$('brand').value)&&s.name.toLowerCase().includes($('query').value.trim().toLowerCase())).sort((a,b)=>$('sort').selectedIndex?a.distance-b.distance:a.price-b.price)
  const low=Math.min(...items.map(s=>s.price))
  $('count').textContent=items.length
@@ -97,7 +106,7 @@ async function load(){
  rows=[]
  layer.clearLayers()
  $('count').textContent=''
- $('list').textContent=''
+ showSkeleton()
  $('status').textContent='조회 중…'
  const radius=$('radius').value
  if(!topCode)map.setView(center,({1000:15,3000:14,5000:13})[radius])
@@ -106,12 +115,14 @@ async function load(){
  const data=await res.json()
  if(n!==seq)return
  if(!data.stations)throw Error()
+ $('list').removeAttribute('aria-busy')
  rows=data.stations
  if(topCode&&rows.length)map.fitBounds(rows.map(s=>s.pos),{padding:[50,65],maxZoom:15})
  $('status').textContent='원/L · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 조회'
  draw()
  }catch{
  if(n!==seq)return
+ $('list').removeAttribute('aria-busy')
  $('status').textContent='조회 실패'
  $('list').innerHTML='<p>오피넷 가격을 불러오지 못했습니다. 서버 인증키와 연결을 확인하고 새로고침해 주세요.</p>'
  }
@@ -176,4 +187,5 @@ for(const [id,target] of [['radius','range'],['brand','brandText'],['sort','orde
 icons()
 for(const id of ['redo','plus','minus'])$(id).disabled=true
 $('status').textContent='현재 위치 확인 중…'
+showSkeleton()
 locate(true)
