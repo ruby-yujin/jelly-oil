@@ -52,3 +52,9 @@ dialog button#copyAddress{display:inline-flex;vertical-align:middle;width:20px;h
 .skeleton>i:last-child{width:19px;height:19px;margin:4px}
 @keyframes stationPulse{to{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.skeletons{animation:none}}
+
+@media (any-pointer:coarse) {
+  html,body *{-webkit-tap-highlight-color:transparent}
+  body :focus:not(:focus-visible){outline:none}
+  body :focus-visible:not(input){outline:2px solid var(--red);outline-offset:2px}
+}
